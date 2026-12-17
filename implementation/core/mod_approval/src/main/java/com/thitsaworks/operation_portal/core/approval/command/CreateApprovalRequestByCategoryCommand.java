@@ -21,9 +21,8 @@ import com.thitsaworks.operation_portal.component.common.type.RevenueActionType;
 
 public interface CreateApprovalRequestByCategoryCommand {
 
-    Output execute(Input input);
 
-    record Input(RevenueActionType requestedAction,
+    record Input(String requestedAction,
                  UserId requestedBy,
                  String requestCategory) { }
 

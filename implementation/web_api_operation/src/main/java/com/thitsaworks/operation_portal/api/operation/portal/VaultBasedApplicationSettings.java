@@ -22,13 +22,15 @@ import com.thitsaworks.operation_portal.component.infra.mysql.hub.HubDataSourceC
 import com.thitsaworks.operation_portal.component.infra.redis.RedisConfiguration;
 import com.thitsaworks.operation_portal.component.infra.vault.Vault;
 import com.thitsaworks.operation_portal.component.misc.persistence.PersistenceQualifiers;
-import com.thitsaworks.operation_portal.component.misc.storage.S3FileStorage;
 import com.thitsaworks.operation_portal.component.misc.security.xml.MxXadesXmlSigner;
+import com.thitsaworks.operation_portal.component.misc.storage.S3FileStorage;
+import com.thitsaworks.operation_portal.core.catalyst.CatalystConfiguration;
 import com.thitsaworks.operation_portal.core.email.EmailConfiguration;
 import com.thitsaworks.operation_portal.core.revenue_config.engine.RevenueEngine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 
 import java.time.LocalTime;
@@ -36,6 +38,32 @@ import java.time.ZoneId;
 import java.util.Locale;
 
 public class VaultBasedApplicationSettings {
+
+    @Bean
+    public CatalystConfiguration.Settings catalystSettings(Vault vault,
+                                                           @Value("${CATALYST_ENABLED:false}")
+                                                           String catalystEnabled) {
+
+        if (!"true".equalsIgnoreCase(catalystEnabled)) {
+            return CatalystConfiguration.Settings.disabled();
+        }
+
+        var path = CatalystConfiguration.CATALYST_SETTINGS_PATH;
+
+        try {
+            var settings = vault.get(path, CatalystConfiguration.Settings.class);
+            if (settings == null || !settings.enabled() || settings.adminEndpoint().isBlank() ||
+                    settings.feeEndpoint() == null || settings.feeEndpoint().isBlank() ||
+                    settings.schemeLevelSplitParticipantRoleNameList().isEmpty()) {
+                throw new IllegalStateException("Catalyst adminEndpoint, feeEndpoint, and " +
+                                                    "schemeLevelSplitParticipantRoleNameList are required");
+            }
+            return settings;
+        } catch (RuntimeException exception) {
+            throw new IllegalStateException(
+                "Could not load Vault fee settings at " + path, exception);
+        }
+    }
 
     @Bean
     public RedisConfiguration.Settings redisConfigurationSettings(Vault vault) {

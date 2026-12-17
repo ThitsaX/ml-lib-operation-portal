@@ -33,7 +33,7 @@ public class CreateApprovalRequestByCategoryCommandHandler
     @CoreWriteTransactional
     public Output execute(Input input) {
 
-        var approvalRequest = new ApprovalRequest(input.requestedAction().name(),
+        var approvalRequest = new ApprovalRequest(input.requestedAction(),
                                                   input.requestedBy(),
                                                   input.requestCategory());
 

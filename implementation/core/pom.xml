@@ -29,6 +29,7 @@
         <module>mod_revenue_transaction</module>
         <module>mod_notification</module>
         <module>mod_email</module>
+        <module>mod_catalyst</module>
     </modules>
 
     <properties>
