@@ -23,8 +23,11 @@ import com.thitsaworks.operation_portal.component.infra.redis.RedisConfiguration
 import com.thitsaworks.operation_portal.component.infra.vault.Vault;
 import com.thitsaworks.operation_portal.component.misc.persistence.PersistenceQualifiers;
 import com.thitsaworks.operation_portal.component.misc.storage.S3FileStorage;
+import com.thitsaworks.operation_portal.component.misc.security.xml.MxXadesXmlSigner;
 import com.thitsaworks.operation_portal.core.email.EmailConfiguration;
 import com.thitsaworks.operation_portal.core.revenue_config.engine.RevenueEngine;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 
@@ -127,6 +130,19 @@ public class VaultBasedApplicationSettings {
                                                 long period,
                                                 String zoneId,
                                                 String time) { }
+
+    public MxXadesXmlSigner.Settings mxXadesXmlSignerSettings(Vault vault) {
+
+        try {
+            return vault.get(
+                MxXadesXmlSigner.MX_XADES_SIGNING_SETTINGS_PATH, MxXadesXmlSigner.Settings.class);
+        } catch (RuntimeException exception) {
+            LOG.warn(
+                "MX XAdES signing settings were not loaded from Vault path [{}]. Signing remains disabled.",
+                MxXadesXmlSigner.MX_XADES_SIGNING_SETTINGS_PATH);
+            return MxXadesXmlSigner.Settings.disabled();
+        }
+    }
 
     @Bean
     public EmailConfiguration.EmailSettings emailSettings(Vault vault) {

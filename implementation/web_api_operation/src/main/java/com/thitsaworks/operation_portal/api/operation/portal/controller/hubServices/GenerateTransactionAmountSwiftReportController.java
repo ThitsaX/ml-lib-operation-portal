@@ -56,7 +56,7 @@ public class GenerateTransactionAmountSwiftReportController {
         throws DomainException, JsonProcessingException {
 
         LOG.info(
-            "Generate Transaction Amount Report : settlementId = [{}], currencyId = [{}], timezoneOffset = [{}]",
+            "Generate Pacs 029 Transaction Amount Report : settlementId = [{}], currencyId = [{}], timezoneOffset = [{}]",
             settlementId,
             currencyId,
             timezoneOffset);
@@ -78,7 +78,7 @@ public class GenerateTransactionAmountSwiftReportController {
 
         var response = new Response(output.reportData());
 
-        LOG.info("Generate Transaction Amount Report Response : [{}]", response);
+        LOG.info("Generate Pacs 029 Transaction Amount Report Response : [{}]", response);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
 
