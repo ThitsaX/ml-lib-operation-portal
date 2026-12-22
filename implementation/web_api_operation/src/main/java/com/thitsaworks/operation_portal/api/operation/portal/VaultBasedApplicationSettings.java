@@ -161,6 +161,7 @@ public class VaultBasedApplicationSettings {
                                                 String zoneId,
                                                 String time) { }
 
+    @Bean
     public MxXadesXmlSigner.Settings mxXadesXmlSignerSettings(Vault vault) {
 
         try {
