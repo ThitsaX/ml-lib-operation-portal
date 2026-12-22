@@ -167,7 +167,7 @@ public class GetFeeApprovalListHandler
         }
 
         return new Output.FeeApproval(
-            request.getApprovalRequestId(), request.getFundInOutAction(), scenarioName, currency,
+            request.getApprovalRequestId(), request.getRequestedAction(), scenarioName, currency,
             policyTarget, this.utility.getEmail(new UserId(request.getRequestedBy().getId())),
             request.getRequestedDtm(), request.getRespondedBy() == null ? null :
                                            this.utility.getEmail(

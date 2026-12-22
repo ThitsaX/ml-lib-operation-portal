@@ -29,8 +29,8 @@ public class CreateApprovalRequestByCategoryCommandHandler
 
     private final ApprovalRequestRepository approvalRequestRepository;
 
-    @Override
     @CoreWriteTransactional
+    @Override
     public Output execute(Input input) {
 
         var approvalRequest = new ApprovalRequest(input.requestedAction(),

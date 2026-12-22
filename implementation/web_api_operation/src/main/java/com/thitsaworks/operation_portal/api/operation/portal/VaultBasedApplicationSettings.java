@@ -39,6 +39,8 @@ import java.util.Locale;
 
 public class VaultBasedApplicationSettings {
 
+    private static final Logger LOG = LoggerFactory.getLogger(VaultBasedApplicationSettings.class);
+
     @Bean
     public CatalystConfiguration.Settings catalystSettings(Vault vault,
                                                            @Value("${CATALYST_ENABLED:false}")

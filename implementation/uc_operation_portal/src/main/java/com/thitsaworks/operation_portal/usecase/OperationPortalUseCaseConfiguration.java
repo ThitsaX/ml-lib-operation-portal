@@ -13,12 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.thitsaworks.operation_portal.usecase;
 
 import com.thitsaworks.operation_portal.core.approval.ApprovalConfiguration;
 import com.thitsaworks.operation_portal.core.audit.AuditConfiguration;
-import com.thitsaworks.operation_portal.core.email.EmailConfiguration;
 import com.thitsaworks.operation_portal.core.catalyst.CatalystConfiguration;
+import com.thitsaworks.operation_portal.core.email.EmailConfiguration;
 import com.thitsaworks.operation_portal.core.hub_services.HubServicesConfiguration;
 import com.thitsaworks.operation_portal.core.iam.IAMConfiguration;
 import com.thitsaworks.operation_portal.core.notification.NotificationConfiguration;
@@ -40,21 +41,26 @@ import org.springframework.context.annotation.Import;
 @ComponentScan("com.thitsaworks.operation_portal.usecase")
 @Import(
     value = {
-        ParticipantConfiguration.class, AuditConfiguration.class, IAMConfiguration.class,
-        HubServicesConfiguration.class, ApprovalConfiguration.class,
-        ReportConfiguration.class, SchedulerConfiguration.class, SettlementConfiguration.class,
-<<<<<<< HEAD
-        RevenuePartyConfiguration.class, RevenueTransactionConfiguration.class,
-        RevenueConfigConfiguration.class,RevenuePartyConfiguration.class,
-        NotificationConfiguration.class, EmailConfiguration.class
-=======
-        NotificationConfiguration.class, EmailConfiguration.class, CatalystConfiguration.class
->>>>>>> upstream/MOJ-1352/Catalyst-UI-Development
-    })
+        ParticipantConfiguration.class,
+        AuditConfiguration.class,
+        IAMConfiguration.class,
+        HubServicesConfiguration.class,
+        ApprovalConfiguration.class,
+        ReportConfiguration.class,
+        SchedulerConfiguration.class,
+        SettlementConfiguration.class,
+        RevenuePartyConfiguration.class,
+        RevenueTransactionConfiguration.class,
+        RevenueConfigConfiguration.class,
+        RevenuePartyConfiguration.class,
+        NotificationConfiguration.class,
+        EmailConfiguration.class,
+        CatalystConfiguration.class})
 @RequiredArgsConstructor
 public class OperationPortalUseCaseConfiguration {
 
-    private static final Logger LOG = LoggerFactory.getLogger(OperationPortalUseCaseConfiguration.class);
+    private static final Logger LOG = LoggerFactory.getLogger(
+        OperationPortalUseCaseConfiguration.class);
 
     private final SchedulerEngine schedulerEngine;
 
@@ -73,7 +79,5 @@ public class OperationPortalUseCaseConfiguration {
             throw new IllegalStateException("Failed to bootstrap SchedulerEngine", e);
         }
     }
-
-
 
 }

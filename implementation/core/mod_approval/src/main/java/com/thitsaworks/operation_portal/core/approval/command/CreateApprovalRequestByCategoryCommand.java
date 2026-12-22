@@ -13,19 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.thitsaworks.operation_portal.core.approval.command;
 
 import com.thitsaworks.operation_portal.component.common.identifier.ApprovalRequestId;
 import com.thitsaworks.operation_portal.component.common.identifier.UserId;
-import com.thitsaworks.operation_portal.component.common.type.RevenueActionType;
+import com.thitsaworks.operation_portal.component.misc.persistence.transactional.CoreWriteTransactional;
 
 public interface CreateApprovalRequestByCategoryCommand {
 
+    @CoreWriteTransactional
+    Output execute(Input input);
 
-    record Input(String requestedAction,
-                 UserId requestedBy,
-                 String requestCategory) { }
-
+    record Input(String requestedAction, UserId requestedBy, String requestCategory) { }
     record Output(ApprovalRequestId approvalRequestId) { }
 
 }

@@ -142,7 +142,7 @@ public class CreateRevenueApprovalRequestHandler
 
         var output = this.createApprovalRequestByCategoryCommand.execute(
             new CreateApprovalRequestByCategoryCommand.Input(
-                requestedAction, input.requestedBy(),
+                requestedAction.name(), input.requestedBy(),
                 REQUEST_CATEGORY));
 
         if (requestedAction == RevenueActionType.CREATE_REVENUE_CONFIG) {
